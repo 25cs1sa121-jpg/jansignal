@@ -1,0 +1,23 @@
+# Look of the website. This file contains no secrets and is safe to upload.
+[theme]
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+headingFont = "'Anek Devanagari':https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@500;600;700;800&display=swap"
+headingFontWeights = [800, 700, 700]
+baseRadius = "12px"
+showWidgetBorder = true
+
+[theme.light]
+primaryColor = "#0B6B64"
+backgroundColor = "#F3F6F5"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#12211F"
+borderColor = "#D5DFDD"
+dataframeHeaderBackgroundColor = "#E8EFED"
+
+[theme.dark]
+primaryColor = "#17857C"
+backgroundColor = "#0B1413"
+secondaryBackgroundColor = "#13201F"
+textColor = "#E6EFED"
+borderColor = "#263836"
+dataframeHeaderBackgroundColor = "#13201F"
