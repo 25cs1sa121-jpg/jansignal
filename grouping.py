@@ -20,6 +20,30 @@ PLACES = [
     "Indore", "Ranchi", "Bhopal", "Jaipur", "Lucknow",
 ]
 
+# Same list as in sql/setup.sql. Used only in offline mode.
+SAFETY_WORDS = [
+    "accident",
+    "दुर्घटना",
+    "khatra",
+    "khatar",
+    "खतर",
+    "danger",
+    "unsafe",
+    "blast",
+    "shock",
+    "emergency",
+    "bimari",
+    "बीमारी",
+    "संक्रमण",
+    "महामारी",
+    "सीवर के पानी",
+    "wire loose",
+    "injur",
+    "eve teasing",
+    "snatching",
+    "आतंक",
+]
+
 # Polite openings and endings that appear in every kind of complaint.
 FILLER = [
     "respected sir", "dear officer", "namaste sir", "sir/madam", "महोदय",
@@ -41,6 +65,11 @@ def find_place(text):
         if place.lower() in lowered:
             return place
     return "Not mentioned"
+
+
+def mentions_safety(text):
+    lowered = text.lower()
+    return any(word in lowered for word in SAFETY_WORDS)
 
 
 def clean(text):
