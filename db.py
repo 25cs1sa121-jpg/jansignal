@@ -8,7 +8,11 @@ import pandas as pd
 import snowflake.connector
 import streamlit as st
 
-OFFLINE_FILE = pathlib.Path(__file__).parent / "data" / "offline_complaints.csv"
+# The data file can be in the data folder or right next to this file.
+HERE = pathlib.Path(__file__).parent
+OFFLINE_FILE = HERE / "data" / "offline_complaints.csv"
+if not OFFLINE_FILE.exists():
+    OFFLINE_FILE = HERE / "offline_complaints.csv"
 
 
 @st.cache_resource(validate=lambda conn: not conn.is_closed(), show_spinner=False)
